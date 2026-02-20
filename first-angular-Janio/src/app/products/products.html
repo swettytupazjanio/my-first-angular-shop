@@ -1,0 +1,51 @@
+<!-- products.html -->
+<div class="products-wrapper">
+
+  <!-- Header with Cart Counter -->
+  <div class="products-header">
+    <h2 class="products-title">Our Products</h2>
+    <button class="cart-toggle-btn" (click)="toggleCart()">
+      🛒 Cart
+      <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+    </button>
+  </div>
+
+  <!-- Cart Summary Panel -->
+  <div class="cart-panel" *ngIf="showCart">
+    <h3>Cart Summary</h3>
+    <p *ngIf="cartItems.length === 0" class="empty-cart">Your cart is empty.</p>
+    <ul *ngIf="cartItems.length > 0">
+      <li *ngFor="let item of cartItems">
+        {{ item.name }} — ₱{{ item.price | number }}
+      </li>
+    </ul>
+    <p class="cart-total" *ngIf="cartItems.length > 0">
+      <strong>Total: ₱{{ cartTotal | number }}</strong>
+    </p>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="product-grid">
+    <div class="product-card" *ngFor="let item of products">
+
+      <div class="product-info">
+        <span class="product-category">{{ item.category }}</span>
+        <h3 class="product-name">{{ item.name }}</h3>
+        <p class="product-price">Price: ₱{{ item.price | number }}</p>
+
+        <span class="badge available" *ngIf="item.available">Available</span>
+        <span class="badge out-of-stock" *ngIf="!item.available">Out of Stock</span>
+      </div>
+
+      <button
+        class="btn-cart"
+        [disabled]="!item.available"
+        [class.disabled]="!item.available"
+        (click)="addToCart(item)">
+        Add to Cart
+      </button>
+
+    </div>
+  </div>
+
+</div>

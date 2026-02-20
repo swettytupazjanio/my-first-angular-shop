@@ -1,12 +1,12 @@
-// app.ts
 import { Component } from '@angular/core';
+import { ProductsComponent } from './products/products';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [],
+  imports: [ProductsComponent],
   templateUrl: './app.html',
-  styleUrls: ['./app.css']
+  styleUrl: './app.css'
 })
 export class App {
   title = 'My Clothing Shop';
